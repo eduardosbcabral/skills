@@ -1,0 +1,6 @@
+interface:
+  display_name: "Visual Parity"
+  short_description: "Check appearance, interactions and data against a reference"
+  default_prompt: "Use $visual-parity to compare the implementation with the supplied reference and report evidence for each state."
+policy:
+  allow_implicit_invocation: true

@@ -34,6 +34,15 @@ Use one brief when work has several meaningful steps, unresolved decisions worth
 
 The parent maintains the brief, including tasks and progress. Keep acceptance stable unless the user changes the outcome; update the approach as evidence changes. Do not require separate PRDs, issues, plans, or handoffs. Keep decisions in the brief unless a lasting architectural tradeoff warrants an ADR.
 
+## Specify before implementation
+
+Draft acceptance from the user's words, authoritative references and inspected behavior. Do not ask the user to write a spec. Keep tiny changes inline. For multi-step or risky work use the existing brief or equivalent task record within authorized scope. Give each outcome a stable ID, source, condition, observable result or forbidden behavior, and a check capable of disproving it. Link steps and evidence to those IDs. Keep decisions and rationale alongside them. Ask only about unresolved choices that materially change the result or risk.
+
+When a correction applies across the requested scope, update the affected criteria, check similar consumers and invalidate stale evidence. Distinguish new scope from missed acceptance. Do not convert a local correction into a global rule.
+
+- For Figma, screenshot or prototype fidelity use $visual-parity instead of inspiration research. Route explicit Codex browser requests and connector gaps to $figma-web. Reserve creative design research for open-ended design.
+- For applicable SaaS work use $saas-frontend-patterns and $saas-backend-patterns within local conventions. Tie both sides of a user journey to the same outcome. Record data origin, invariants and negative cases where relevant.
+
 ## Delegate
 
 Delegate only when independence or a fresh context saves meaningful work:
@@ -93,6 +102,6 @@ At completion, mark the brief complete with evidence and update affected maintai
 
 ## Review And Done
 
-After parent verification, require a fresh `loop-advisor` review for risky change sets. For normal changes, use it when complexity, component boundaries, or uncertain evidence justify independence; skip it for tiny mechanical work. Give the reviewer the original request, acceptance, actual diff, and verification evidence. Require `ship`, `fix-first`, or `rethink`. Any implementation change invalidates the prior verdict; re-review only the affected result.
+After parent verification, require a fresh `loop-advisor` review for risky change sets. For normal changes, use it when complexity, component boundaries, or uncertain evidence justify independence; skip it for tiny mechanical work. Give the reviewer the original request, acceptance IDs and sources, actual diff, and evidence for each ID. Require an independent check of coverage and unsupported claims, with findings tied to IDs. Require `ship`, `fix-first`, or `rethink`. Any implementation change invalidates the prior verdict; re-review only the affected result.
 
-Before declaring completion, compare every requested outcome with observed evidence, including UI behavior and the requested delivery destination when applicable. Required acceptance or delivery gaps block completion; passing checks alone is insufficient. Done means requested behavior is satisfied, the diff stayed scoped, and no blocking review finding remains. Perform commit, push, PR, CI monitoring, deploy, or other delivery only when authorized. Report outcome, evidence, residual risk, and delivery status without a process diary.
+Mark each required criterion verified, failed or blocked against the current candidate. Record the actual observation, test or artifact and its limits. Pending, failed or blocked requirements prevent Done. Before declaring completion, compare every requested outcome with observed evidence, including UI behavior and the requested delivery destination when applicable. Required acceptance or delivery gaps block completion; passing checks alone is insufficient. Done means requested behavior is satisfied, the diff stayed scoped, and no blocking review finding remains. Perform commit, push, PR, CI monitoring, deploy, or other delivery only when authorized. Report outcome, evidence, residual risk, and delivery status without a process diary.

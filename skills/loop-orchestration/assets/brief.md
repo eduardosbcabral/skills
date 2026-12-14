@@ -1,14 +1,19 @@
-# <Change name>
+# <Change>
 
 ## Outcome
-What should change, what is outside scope, and what delivery was requested?
+User-visible result, delivery destination, exclusions and behavior to preserve.
 
 ## Acceptance
-- Observable conditions that demonstrate success.
+One row per observable outcome. Link the source once when shared. Omit irrelevant fields.
+
+| ID | Source | When / expected or forbidden result | Task and proof required | Status and observed evidence |
+| --- | --- | --- | --- | --- |
+| R1 | | | | pending |
+
+Use pending, verified, failed or blocked. Identify test data versus real integrations and link actual results. For reference UI distinguish appearance, interaction and data per relevant state and size.
 
 ## Approach
-Relevant references, important decisions or open questions, and implementation steps.
+Decisions and reasons, unresolved product questions, owners and steps linked to IDs. Include data origins, permission boundaries and invariants where relevant.
 
 ## Progress
-Status: planned | in progress | blocked | complete.
-What is verified, what remains, and the next action. Include the checkout when handing off.
+Status, remaining IDs, blockers and next action. Include checkout and candidate when handing off.

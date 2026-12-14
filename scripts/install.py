@@ -20,7 +20,9 @@ LOOP_AGENTS = {
 }
 
 SKILL_DEPENDENCIES = {
-    "loop-orchestration": ("rtk-token-saver",),
+    "loop-orchestration": ("rtk-token-saver", "visual-parity", "figma-web"),
+    "saas-frontend-patterns": ("visual-parity", "figma-web"),
+    "visual-parity": ("figma-web",),
 }
 
 

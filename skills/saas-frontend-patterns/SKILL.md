@@ -371,6 +371,14 @@ Avoid:
 - framework-level server rendering for data loading
 - new or expanded server-side request handlers for routine API calls
 
+## Reference and behavior
+
+For fidelity to a supplied frame, screenshot or prototype use $visual-parity. Use $figma-web for explicit browser inspection or limited Figma access. Skip inspiration research for reproduction. For a tiny fix compare the affected element and its immediate layout only.
+
+Before porting a screen, link each requested route, tab and action to an acceptance ID, reference state, existing component and data contract. Inventory hardcoded values, demo defaults, local-only updates and inert controls. Trace filters, sorting, totals, permissions and persistence through actual requests where applicable. Preserve approved presentation when replacing prototype data.
+
+For each affected journey verify the visible result after interaction and, where relevant, after navigation or reload. Exercise relevant failure and empty states. Report appearance, behavior and data origin separately. Fixture-backed success cannot verify live wiring. A viewport smoke check cannot verify visual parity.
+
 ## Visual Validation
 
 For UI or layout changes, validate the rendered screen when feasible.

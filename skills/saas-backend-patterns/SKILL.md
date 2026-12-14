@@ -1,6 +1,6 @@
 ---
 name: saas-backend-patterns
-description: Use when maintaining, implementing, reviewing, or refactoring a .NET vertical-slice SaaS API while preserving Minimal API, MediatR, FluentValidation, EF Core, PostgreSQL, provider integration, background worker, and risk-based testing patterns.
+description: Use when maintaining, implementing, reviewing, or refactoring a .NET vertical-slice SaaS API with feature handlers, persistence, external integrations, background jobs and risk-based tests. Preserve local stack choices.
 ---
 
 # .NET Vertical-Slice Backend Patterns
@@ -55,6 +55,15 @@ Then map:
 - test projects and commands
 - repo-specific file-ordering rules
 
+## Behavior contract
+
+For changed behavior link the relevant acceptance IDs to the owning slice and tests. Keep a simple fix inline. Derive rules from the request, local contracts and evidence. Flag conflicting rules before assuming a business decision.
+
+- For each affected value identify its authoritative source, allowed writers, persistence, historical meaning and behavior when missing. Trace test fixtures and prototype fallbacks. Never silently substitute sample data for unavailable operational data.
+- For stateful actions map actor and scope, starting state, allowed transition, forbidden effects and what must survive reload. Consider retries, concurrent writes, partial provider failure and audit history when they affect correctness.
+- Pair each invariant with an observable check. For example, close a record, change upstream inputs, reload it from isolated persistence and assert the frozen values. Test denied actions for absence of side effects. Check duplicate delivery and concurrent updates when relevant.
+- Use domain tests for rules, HTTP tests for authorization and response contracts, isolated persistence tests for durable effects, and deterministic doubles for external failure paths. Record which integration remains unverified. Connect the consuming UI to the same acceptance ID when in scope.
+
 ## Owner Map
 
 Before changes or recommendations, identify the current owner for each relevant behavior:
@@ -93,7 +102,7 @@ Preserve repo-specific ordering rules, especially implementation-first ordering 
 Look for this pattern:
 
 1. endpoint group maps route
-2. endpoint creates or forwards a MediatR request
+2. endpoint binds input and invokes the feature handler using local dispatch
 3. FluentValidation validates the request
 4. handler loads state and applies business rules
 5. handler returns `Result<T>`
@@ -105,19 +114,21 @@ Endpoint groups may also own route/body/form composition, simple parse guards, a
 
 Map route groups through extension methods on `IEndpointRouteBuilder`; do not bury endpoint registration inside handlers or infrastructure services.
 
+Prefer direct handler injection for new slices without an established dispatcher. Preserve existing dispatch conventions. Introduce a shared dispatcher only for demonstrated duplication. Do not introduce a mediator library by default. Preserve local validation, authorization and error mapping even without a mediator pipeline.
+
 ## Validation And Entitlements
 
 Prefer slice-local FluentValidation validators for request shape and business input rules.
 
-If the project uses MediatR behaviors for validation, entitlements, limits, or module gates, keep that behavior centralized. Do not recreate entitlement checks as ad hoc endpoint filters or duplicated handler branches unless the local pattern already requires it.
+If the project uses middleware, filters, decorators or MediatR behaviors for validation, entitlements, limits, or module gates, keep that behavior centralized. Do not recreate entitlement checks as ad hoc endpoint filters or duplicated handler branches unless the local pattern already requires it.
 
 When request records carry attributes for module or usage limits, preserve that attribute-driven flow and add tests at the handler/behavior layer.
 
 ## Data Access Review
 
-Prefer:
+Follow the existing persistence and migration mechanism, including explicit SQL. Apply the following preferences only in projects already using EF and repositories:
 
-- repository plus specification pattern
+- repository plus specification or query object pattern
 - feature-local specifications for feature-owned reads
 - application specifications for reusable workflow reads
 - EF migrations for schema changes
@@ -134,9 +145,11 @@ Direct `DbContext` use is not automatically wrong, but it must match the project
 
 Allow direct `DbContext` only for explicit exceptions such as infrastructure polling or atomic claims, auth/security lookups, seeding, health checks, integration-test setup/assertions, stale-tracking refreshes, or rich include cases that are already documented by nearby code. Ordinary feature reads should use repository/specification conventions.
 
-Specifications should encode tenant predicates and includes close to the feature that owns the read.
+Specifications or query objects should encode ownership and tenant predicates and includes close to the feature that owns the read.
 
 ## Tenant And Access Context
+
+Check account, organization, delegated administrator and impersonation boundaries where present. Verify both allowed and denied access against the effective resource scope.
 
 Tenant context is usually claim or middleware based, but handlers still need to validate access to loaded tenant-owned resources.
 
